@@ -1,0 +1,16 @@
+# Home Water
+
+> Home Water is the home port for Long Island Sound anglers: a podcast, a fishing journal and an events calendar about Long Island Sound, the estuary between Connecticut and Long Island, New York. It covers saltwater fishing, fly fishing, surfcasting, conservation and fisheries management on both shores, from City Island and the western Sound to the Race, Fishers Island, Stonington and Montauk.
+
+## What's on the site
+
+- [Home page](https://homewaterlis.com/): about Home Water, the podcast episode archive, the journal and how to listen.
+- [Events calendar](https://homewaterlis.com/#events): talks, club meetings, cleanups, fisheries meetings (ASMFC, MAFMC, CT DEEP, NYSDEC), saltwater tournaments and tackle shop sales around Long Island Sound. Filter by region (western and eastern Connecticut, western and eastern Long Island, New York City and Westchester, online) and by type.
+
+## Regions covered
+
+- Western Connecticut: Fairfield, New Haven, Litchfield and Hartford counties
+- Eastern Connecticut: Middlesex, New London, Tolland and Windham counties
+- New York City and Westchester: the far western Sound, including City Island and Pelham Bay
+- Western Long Island: Nassau County plus Huntington, Smithtown, Babylon and Islip
+- Eastern Long Island: Brookhaven east to Orient Point and Montauk
