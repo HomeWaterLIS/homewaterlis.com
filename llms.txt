@@ -5,7 +5,7 @@
 ## What's on the site
 
 - [Home page](https://homewaterlis.com/): about Home Water, the podcast episode archive, the journal and how to listen.
-- [Events calendar](https://homewaterlis.com/#events): talks, club meetings, cleanups, fisheries meetings (ASMFC, MAFMC, CT DEEP, NYSDEC), saltwater tournaments and tackle shop sales around Long Island Sound. Filter by region (western and eastern Connecticut, western and eastern Long Island, New York City and Westchester, online) and by type.
+- [Events calendar](https://homewaterlis.com/#events): talks, club meetings, cleanups, fisheries meetings (ASMFC, MAFMC, CT DEEP, NYSDEC), saltwater tournaments and tackle shop sales around Long Island Sound, plus fishing and boat shows from New Jersey to Maine. Filter by region (western and eastern Connecticut, western and eastern Long Island, New York City and Westchester, New Jersey, Rhode Island, Massachusetts, northern New England, online) and by type.
 
 ## Regions covered
 
