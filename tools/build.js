@@ -52,6 +52,7 @@ const css=grab(/\n<style>\n([\s\S]*?)\n<\/style>/,'The main style block');
 const fonts=grab(/(<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>)/,'The font link');
 const nav=grab(/(<nav aria-label="Main">[\s\S]*?<\/nav>)/,'The menu').replace(/href="#top"/,'href="/"').replace(/href="#/g,'href="/#').replace('href="/events/"','href="/events/" aria-current="page"');
 const footer=grab(/(<footer>[\s\S]*?<\/footer>)/,'The footer');
+const counts=grab(/(<script defer src="\/assets\/analytics\.js"><\/script>\n<script data-goatcounter=[^>]*><\/script>)/,'The visitor count scripts');
 const jsonld=o=>'<script type="application/ld+json">'+JSON.stringify(o).replace(/</g,'\\u003c')+'</script>';
 function page(p){ // p: path, title, desc, crumbs [[name,path]], body, ld [], script
   const url=SITE+p.path,trail=[['Home','']].concat(p.crumbs);
@@ -63,7 +64,7 @@ function page(p){ // p: path, title, desc, crumbs [[name,path]], body, ld [], sc
   '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+fonts+'\n<link rel="stylesheet" href="/assets/site.css">\n'+
   [crumbLd].concat(p.ld||[]).map(jsonld).join('\n')+'\n</head><body>\n<header class="hero"><div class="wrap">\n    '+nav+'\n</div></header>\n<main>\n<section class="events-page"><div class="wrap">\n'+
   '<p class="crumbs"><a href="/">Home</a>'+p.crumbs.map((c,i)=>' / '+(i===p.crumbs.length-1?'<span aria-current="page">'+esc(c[0])+'</span>':'<a href="/'+c[1]+'">'+esc(c[0])+'</a>')).join('')+'</p>\n'+
-  p.body+'\n</div></section>\n</main>\n\n'+footer+'\n'+(p.script?'<script>\n'+p.script+'\n</script>\n':'')+'</body></html>\n';
+  p.body+'\n</div></section>\n</main>\n\n'+footer+'\n'+(p.script?'<script>\n'+p.script+'\n</script>\n':'')+counts+'\n</body></html>\n';
 }
 function rows(list){
   let out='',month='';
