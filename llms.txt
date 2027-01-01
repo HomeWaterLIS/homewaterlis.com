@@ -14,3 +14,11 @@
 - New York City and Westchester: the far western Sound, including City Island and Pelham Bay
 - Western Long Island: Nassau County plus Huntington, Smithtown, Babylon and Islip
 - Eastern Long Island: Brookhaven east to Orient Point and Montauk
+
+## Event pages
+
+- [All events](https://homewaterlis.com/events/)
+- [Fishing shows, New Jersey to Maine](https://homewaterlis.com/events/fishing-shows/)
+- [Connecticut fishing events](https://homewaterlis.com/events/connecticut/)
+- [Long Island and New York fishing events](https://homewaterlis.com/events/long-island/)
+- [Fly fishing events](https://homewaterlis.com/events/fly-fishing/)
