@@ -6,6 +6,7 @@
 
 - [Home page](https://homewaterlis.com/): about Home Water, the podcast episode archive, the journal and how to listen.
 - [Events calendar](https://homewaterlis.com/#events): talks, club meetings, cleanups, fisheries meetings (ASMFC, MAFMC, CT DEEP, NYSDEC), saltwater tournaments and tackle shop sales around Long Island Sound, plus fishing and boat shows from New Jersey to Maine. Filter by region (western and eastern Connecticut, western and eastern Long Island, New York City and Westchester, New Jersey, Rhode Island, Massachusetts, northern New England, online) and by type.
+- [Journal](https://homewaterlis.substack.com/): posts on Substack, starting with [Welcome to Home Water](https://homewaterlis.substack.com/p/welcome-to-home-water).
 
 ## Regions covered
 
