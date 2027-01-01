@@ -652,5 +652,34 @@ const LISTEN = [ // set url when each feed is live
   });
 })();
 </script>
+<!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://homewaterlis.goatcounter.com
+     To leave your own visits out, open https://homewaterlis.com/#toggle-goatcounter once in each browser you use. -->
+<script>
+(function(){
+  // Named counts shown on the dashboard beside page visits. Never send anything a visitor typed.
+  function count(name,title){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:name,title:title,event:true})}
+  var inCalendar=false;
+  function calendar(){
+    var open=location.hash.indexOf('#events')===0;
+    if(open&&!inCalendar)count('calendar-opened','Events calendar opened');
+    inCalendar=open;
+  }
+  function clicked(e){
+    if(e.type==='auxclick'&&e.button!==1)return; // middle click opens a tab, right click doesn't
+    var t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+    if(t.closest('#evWhere,#evWhat'))return count('calendar-filter','Events calendar filter used');
+    if(t.matches('a.ev,a.up')){var b=t.querySelector('.t b')||t.querySelector('b');return count('event-opened: '+(b?b.textContent:t.href),'Event listing opened')}
+    if(t.hostname==='homewaterlis.substack.com')count('substack-link','Link to Substack clicked');
+  }
+  // Capture phase: the filter buttons are redrawn by their own click handler.
+  document.addEventListener('click',clicked,true);
+  document.addEventListener('auxclick',clicked,true);
+  // A rejected email address is already cancelled by the time this runs.
+  document.addEventListener('submit',function(e){if(e.target.id==='signup'&&!e.defaultPrevented)count('substack-subscribe','Subscribe form sent to Substack')});
+  window.addEventListener('hashchange',calendar);
+  window.addEventListener('load',calendar);
+})();
+</script>
+<script data-goatcounter="https://homewaterlis.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 </body></html>
