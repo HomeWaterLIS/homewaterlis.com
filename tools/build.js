@@ -35,16 +35,17 @@ const hasPage=e=>!!(e.slug&&e.venue&&e.addr&&e.about);
 for(const e of EVENTS){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||!e.title||!/^https?:\/\//.test(e.url||''))throw new Error('Check this event: '+JSON.stringify(e));
   if((e.slug||e.venue||e.addr||e.about)&&!hasPage(e))throw new Error('An event page needs all of slug, venue, addr and about: '+e.title);
+  if(e.tbd&&(hasPage(e)||e.ongoing))throw new Error('An event without a set date (tbd) cannot have its own page or be ongoing: '+e.title);
   if(e.slug&&!/^[a-z0-9-]+$/.test(e.slug))throw new Error('Bad slug: '+e.slug);
   if(e.addr&&!/^.+, .+, [A-Z]{2}( \d{5})?$/.test(e.addr))throw new Error('addr must read "Street, Town, ST 00000": '+e.title);
 }
-const sorted=EVENTS.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),upcoming=sorted.filter(e=>!over(e));
+const sorted=EVENTS.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.tbd?1:0)-(b.tbd?1:0)),upcoming=sorted.filter(e=>!over(e));
 function dates(e){ // "January 15 to 17, 2027"
   const a=day(e.date),b=day(last(e)),y=b.getUTCFullYear(),A=LM[a.getUTCMonth()]+' '+a.getUTCDate();
   if(e.date===last(e))return LW[a.getUTCDay()]+', '+A+', '+y;
   return A+(a.getUTCFullYear()!==y?', '+a.getUTCFullYear():'')+' to '+(a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===y?'':LM[b.getUTCMonth()]+' ')+b.getUTCDate()+', '+y;
 }
-const when=e=>e.ongoing?'Ongoing, end date not posted':e.end?'Through '+M[day(e.end).getUTCMonth()]+' '+day(e.end).getUTCDate()+(e.time?' · '+e.time:''):(e.time||'');
+const when=e=>e.tbd?'Date TBD, usually '+e.tbd+(e.time?' · '+e.time:''):e.ongoing?'Ongoing, end date not posted':e.end?'Through '+M[day(e.end).getUTCMonth()]+' '+day(e.end).getUTCDate()+(e.time?' · '+e.time:''):(e.time||'');
 const link=e=>hasPage(e)?'href="/events/'+e.slug+'/"':'href="'+esc(e.url)+'" target="_blank" rel="noopener"';
 const who=e=>' data-org="'+esc(e.org)+'" data-title="'+esc(e.title)+'"'; // names the listing for the click counts
 
@@ -73,7 +74,7 @@ function rows(list){
   for(const e of list){
     const a=day(e.date),k=M[a.getUTCMonth()]+' '+a.getUTCFullYear();
     if(k!==month){out+=(month?'</div>\n':'')+'<div class="mo"><h2 class="month">'+k+'</h2>\n';month=k}
-    out+='<a class="ev" '+link(e)+who(e)+' data-r="'+reg(e)+'" data-t="'+esc(e.type)+'"'+(e.ongoing?'':' data-end="'+last(e)+'"')+'><div class="d"><span>'+W[a.getUTCDay()]+'</span><b>'+a.getUTCDate()+'</b><span>'+M[a.getUTCMonth()]+'</span></div><div class="t"><b>'+esc(e.title)+'</b><span>'+
+    out+='<a class="ev" '+link(e)+who(e)+' data-r="'+reg(e)+'" data-t="'+esc(e.type)+'"'+(e.ongoing?'':' data-end="'+last(e)+'"')+'><div class="d">'+(e.tbd?'<span>'+M[a.getUTCMonth()]+'</span><b class="tbd">TBD</b>':'<span>'+W[a.getUTCDay()]+'</span><b>'+a.getUTCDate()+'</b><span>'+M[a.getUTCMonth()]+'</span>')+'</div><div class="t"><b>'+esc(e.title)+'</b><span>'+
       [e.org,e.town,when(e)].filter(Boolean).map(esc).join(' · ')+'</span><div class="meta"><span class="chip'+(e.type==='Sale'?' sale':e.type==='Fisheries'?' fish':'')+'">'+esc(e.type==='Fisheries'?'Fisheries meeting':e.type)+'</span><span class="chip">'+esc(RN[reg(e)])+'</span>'+
       (e.cost?'<span class="chip'+(e.cost==='Free'?' free':'')+'">'+esc(e.cost)+'</span>':'')+'</div></div><span class="go">'+(hasPage(e)?'Details →':'Details ↗')+'</span></a>\n';
   }
@@ -150,7 +151,7 @@ for(const e of Object.values(bySlug)){
   if(e.cost==='Free')ld.isAccessibleForFree=true;
   if(price)ld.offers={'@type':'Offer',price:price[1],priceCurrency:'USD',url:e.url};
   const gap=x=>Math.abs(day(x.date)-day(e.date));
-  const near=upcoming.filter(x=>x!==e&&x.type==='Show').sort((a,b)=>gap(a)-gap(b)).slice(0,4).sort((a,b)=>a.date<b.date?-1:1);
+  const near=upcoming.filter(x=>x!==e&&!x.tbd&&x.type==='Show').sort((a,b)=>gap(a)-gap(b)).slice(0,4).sort((a,b)=>a.date<b.date?-1:1);
   const fact=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
   out[p]=page({path:p,title:named+': Dates, Hours & Location | Home Water',desc,crumbs:[['Events','events/'],['Fishing shows','events/fishing-shows/'],[e.title,p]],ld:done?[]:[ld],
     body:'<div class="ev-head"><p class="label">'+esc(RN[reg(e)])+'</p><h1>'+esc(named)+'</h1></div>\n'+(done?'<p class="ev-empty">This one is over. The next dates will go here once the organizer posts them.</p>\n':'')+
@@ -174,7 +175,7 @@ out['privacy/']=page({path:'privacy/',title:'Privacy | Home Water',desc:'What ho
 const write=(f,s)=>{const full=path.join(ROOT,f);if(fs.existsSync(full)&&fs.readFileSync(full,'utf8')===s)return false;fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,s);return true};
 write('assets/site.css','/* Built by tools/build.js from index.html. */\n*[hidden]{display:none!important}\nbody{margin:0;padding:0}\nimg{max-width:100%}\n'+css+'\n');
 const once=(re,fn)=>{if((home.match(new RegExp(re.source,re.flags+'g'))||[]).length!==1)throw new Error(re+' should match once in index.html');home=home.replace(re,fn)};
-const teaser=upcoming.filter(e=>!e.ongoing&&e.date>=today).slice(0,4).map(e=>{const a=day(e.date);return '<a class="up" '+link(e)+who(e)+'><span class="when">'+W[a.getUTCDay()]+' '+M[a.getUTCMonth()]+' '+a.getUTCDate()+(e.time?' · '+esc(e.time):'')+'</span><b>'+esc(e.title)+'</b><span class="o">'+esc(e.org)+' · '+esc(RN[reg(e)])+'</span></a>'}).join('');
+const teaser=upcoming.filter(e=>!e.ongoing&&!e.tbd&&e.date>=today).slice(0,4).map(e=>{const a=day(e.date);return '<a class="up" '+link(e)+who(e)+'><span class="when">'+W[a.getUTCDay()]+' '+M[a.getUTCMonth()]+' '+a.getUTCDate()+(e.time?' · '+esc(e.time):'')+'</span><b>'+esc(e.title)+'</b><span class="o">'+esc(e.org)+' · '+esc(RN[reg(e)])+'</span></a>'}).join('');
 once(/(<div id="upList"[^>]*>)[^\n]*?(<\/div>)(?=\n)/,(m,a,z)=>a+teaser+z);
 const old={};for(const m of read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g))old[m[1]]=m[2];
 const stamp={'':write('index.html',home)};

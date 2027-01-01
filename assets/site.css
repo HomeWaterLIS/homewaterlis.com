@@ -143,6 +143,7 @@ td.t span{color:var(--muted)}
 .ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
 .ev .d{font-family:var(--mono);text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
 .ev .d b{display:block;font-family:var(--display);font-weight:700;font-size:1.7rem;color:var(--ink)}
+.ev .d b.tbd{font-size:1.05rem;letter-spacing:.04em;padding:4px 0}
 .ev .d span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .ev .t{min-width:0}
 .ev .t b{display:block;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:.01em;line-height:1.25}
