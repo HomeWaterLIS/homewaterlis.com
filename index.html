@@ -346,7 +346,7 @@ footer b{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacin
   <section id="upnext" class="upnext">
     <div class="wrap">
       <div class="head"><div><p class="label">Around the Sound</p><h2>Coming up</h2></div><a class="more" href="/events/">Full calendar →</a></div>
-      <div id="upList" class="up-list"><a class="up" href="https://tu.myeventscenter.com/event/Trees-For-Trout-Wilton-135834" target="_blank" rel="noopener"><span class="when">Sat Jan 2 · 10 AM to 2 PM</span><b>Trees for Trout: Christmas tree drop-off</b><span class="o">Trout Unlimited · Western CT</span></a><a class="up" href="https://www.artflicktu.org/index.php/events-a-meetings" target="_blank" rel="noopener"><span class="when">Sat Jan 2 · 9:30 AM to noon</span><b>Saturday fly tying</b><span class="o">Art Flick Chapter TU · Western LI</span></a><a class="up" href="https://www.liflyrodders.org/lifrmeetings" target="_blank" rel="noopener"><span class="when">Tue Jan 5 · 7:30 PM</span><b>Long Island Flyrodders fly tying night</b><span class="o">Long Island Flyrodders · Western LI</span></a><a class="up" href="https://tu.myeventscenter.com/event/Nptu-281-January-2027-Chapter-Meeting-Matt-Burke-134370" target="_blank" rel="noopener"><span class="when">Wed Jan 6 · 6:30 PM</span><b>Naugatuck River trout updates, with Matt Burke</b><span class="o">Naugatuck-Pomperaug TU · Western CT</span></a></div>
+      <div id="upList" class="up-list"><a class="up" href="https://tu.myeventscenter.com/event/Trees-For-Trout-Wilton-135834" target="_blank" rel="noopener" data-org="Trout Unlimited" data-title="Trees for Trout: Christmas tree drop-off"><span class="when">Sat Jan 2 · 10 AM to 2 PM</span><b>Trees for Trout: Christmas tree drop-off</b><span class="o">Trout Unlimited · Western CT</span></a><a class="up" href="https://www.artflicktu.org/index.php/events-a-meetings" target="_blank" rel="noopener" data-org="Art Flick Chapter TU" data-title="Saturday fly tying"><span class="when">Sat Jan 2 · 9:30 AM to noon</span><b>Saturday fly tying</b><span class="o">Art Flick Chapter TU · Western LI</span></a><a class="up" href="https://www.liflyrodders.org/lifrmeetings" target="_blank" rel="noopener" data-org="Long Island Flyrodders" data-title="Long Island Flyrodders fly tying night"><span class="when">Tue Jan 5 · 7:30 PM</span><b>Long Island Flyrodders fly tying night</b><span class="o">Long Island Flyrodders · Western LI</span></a><a class="up" href="https://tu.myeventscenter.com/event/Nptu-281-January-2027-Chapter-Meeting-Matt-Burke-134370" target="_blank" rel="noopener" data-org="Naugatuck-Pomperaug TU" data-title="Naugatuck River trout updates, with Matt Burke"><span class="when">Wed Jan 6 · 6:30 PM</span><b>Naugatuck River trout updates, with Matt Burke</b><span class="o">Naugatuck-Pomperaug TU · Western CT</span></a></div>
     </div>
   </section>
 
@@ -356,7 +356,7 @@ footer b{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacin
   <div class="wrap">
     <b>HOME WATER</b>
     <span>Saltwater and fly fishing, conservation and events on Long Island Sound, Connecticut and New York</span>
-    <span class="foot-links"><a href="/events/">Events calendar</a> <a href="/events/fishing-shows/">Fishing shows</a> <a href="/events/connecticut/">Connecticut</a> <a href="/events/long-island/">Long Island</a> <a href="/events/fly-fishing/">Fly fishing</a></span>
+    <span class="foot-links"><a href="/events/">Events calendar</a> <a href="/events/fishing-shows/">Fishing shows</a> <a href="/events/connecticut/">Connecticut</a> <a href="/events/long-island/">Long Island</a> <a href="/events/fly-fishing/">Fly fishing</a> <a href="/privacy/">Privacy</a></span>
     <span>Hosted by Taylor</span>
     <span>© 2026 Home Water</span>
   </div>
@@ -605,7 +605,7 @@ const LISTEN = [ // set url when each feed is live
     var RN={WCT:"Western CT",ECT:"Eastern CT",NYC:"NYC & Westchester",WLI:"Western LI",ELI:"Eastern LI",LI:"Long Island",CT:"Connecticut",NJ:"New Jersey",RI:"Rhode Island",MA:"Massachusetts",NNE:"VT, NH & Maine",REG:"Regional",Online:"Online"};
     var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     var up=EVENTS.filter(function(e){return !e.ongoing&&d(e.date)>=today}).sort(function(a,b){return d(a.date)-d(b.date)}).slice(0,4);
-    $('upList').innerHTML=up.map(function(e){var a=d(e.date);return '<a class="up" '+(e.slug?'href="/events/'+esc(e.slug)+'/"':'href="'+esc(e.url)+'" target="_blank" rel="noopener"')+'><span class="when">'+W[a.getDay()]+' '+M[a.getMonth()]+' '+a.getDate()+(e.time?' · '+esc(e.time):'')+'</span><b>'+esc(e.title)+'</b><span class="o">'+esc(e.org)+' · '+esc(RN[reg(e)])+'</span></a>'}).join('');
+    $('upList').innerHTML=up.map(function(e){var a=d(e.date);return '<a class="up" '+(e.slug?'href="/events/'+esc(e.slug)+'/"':'href="'+esc(e.url)+'" target="_blank" rel="noopener"')+' data-org="'+esc(e.org)+'" data-title="'+esc(e.title)+'"><span class="when">'+W[a.getDay()]+' '+M[a.getMonth()]+' '+a.getDate()+(e.time?' · '+esc(e.time):'')+'</span><b>'+esc(e.title)+'</b><span class="o">'+esc(e.org)+' · '+esc(RN[reg(e)])+'</span></a>'}).join('');
   })();
   // Old links to the calendar: #events and #events/ECT/show
   function oldEvents(){if(/^#events(\/|$)/.test(location.hash))location.replace('/events/'+(location.hash.length>8?'#'+location.hash.slice(8):''))}
@@ -620,10 +620,7 @@ const LISTEN = [ // set url when each feed is live
   });
 })();
 </script>
-<!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://homewaterlis.goatcounter.com
-     To leave your own visits out, open https://homewaterlis.com/#toggle-goatcounter once in each browser you use.
-     tools/build.js copies the two script tags to every other page. -->
+<!-- Visitor counts: settings are in assets/analytics.js. tools/build.js copies this tag to every other page. -->
 <script defer src="/assets/analytics.js"></script>
-<script data-goatcounter="https://homewaterlis.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 </body></html>
