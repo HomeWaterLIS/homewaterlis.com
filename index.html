@@ -159,6 +159,7 @@ td.t span{color:var(--muted)}
 .ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
 .ev .d{font-family:var(--mono);text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
 .ev .d b{display:block;font-family:var(--display);font-weight:700;font-size:1.7rem;color:var(--ink)}
+.ev .d b.tbd{font-size:1.05rem;letter-spacing:.04em;padding:4px 0}
 .ev .d span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .ev .t{min-width:0}
 .ev .t b{display:block;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:.01em;line-height:1.25}
@@ -390,6 +391,9 @@ const JOURNAL_URL = "https://homewaterlis.substack.com/"; // the Substack (or ot
    Types: Sale, Talk, Club meeting, Class, Walk, Cleanup, Tournament (saltwater only, with its own info page),
    Fisheries (ASMFC, MAFMC, CT DEEP, NYSDEC hearings and meetings), Fundraiser, Show, Community, Film, Advocacy.
    Past events drop off automatically.
+   No date posted yet: add tbd:"late May or early June" (the usual time of year, in words). date is then the last day of that month,
+   used only to place it at the end of the month, and end the day to stop showing it. The page says "Date TBD" and never shows either
+   day. When the organizer posts the date, set date and end to the real ones and take tbd out. A tbd event can't have its own page.
    An event can have its own page at /events/<slug>/ when it has all four of these, each confirmed by the organizer:
    slug (no year, so next year's dates reuse the address), venue, addr ("Street, Town, ST 00000"), about (two or three plain sentences of our own).
    After any change here, run: node tools/build.js */
@@ -482,6 +486,8 @@ const EVENTS = [
   {date:"2027-03-19",end:"2027-03-21",title:"Connecticut Fishing & Outdoor Show",org:"Connecticut Fishing & Outdoor Show",town:"Uncasville (Mohegan Sun)",st:"CT",time:"Fri 3 to 8, Sat 9 to 6, Sun 9 to 5",type:"Show",url:"https://ctfishingoutdoorshow.com/",slug:"connecticut-fishing-outdoor-show",venue:"Earth Expo & Convention Center at Mohegan Sun",addr:"1 Mohegan Sun Boulevard, Uncasville, CT 06382",about:"Three days of fishing and outdoor exhibitors, seminars, demonstrations and competitions at Mohegan Sun, a short drive from the eastern Sound. The organizer says discount tickets will be linked closer to showtime."},
   {date:"2027-03-19",end:"2027-03-21",title:"Great Northeast Boat Show",org:"Great Northeast Boat Show",town:"Bedford (NH Sportsplex)",st:"NH",time:"Fri 12 to 8, Sat 10 to 8, Sun 10 to 4",type:"Show",url:"https://www.greatnortheastboatshow.com/"},
   {date:"2027-03-26",end:"2027-03-28",title:"Maine Sportsman's Show",org:"The Maine Sportsman",town:"Augusta (Civic Center)",st:"ME",type:"Show",url:"https://mainesportsman.com/sportsmans-show/"},
+  {date:"2027-05-31",end:"2027-06-15",tbd:"late May or early June",title:"Bass-A-Palooza fishing tournament",org:"Bass-A-Palooza",town:"Western Long Island Sound",st:"CT",reg:"WCT",type:"Tournament",url:"http://www.bassapalooza.com/"},
+  {date:"2027-08-31",tbd:"August",title:"WICC Greatest Bluefish Tournament on Earth",org:"WICC",town:"Long Island Sound",st:"CT",reg:"WCT",type:"Tournament",url:"https://www.bluefishtournament.com/"},
   {date:"2027-07-09",end:"2027-07-17",title:"Montauk Canyon Challenge: offshore tournament",org:"Montauk Canyon Challenge",town:"Montauk",st:"NY",type:"Tournament",url:"https://www.montaukcanyonchallenge.com/"},
   {date:"2027-07-24",end:"2027-07-25",title:"Block Island Inshore Fishing Tournament",org:"Block Island Fishworks",town:"Block Island",st:"RI",time:"Registration opens Jun 1",type:"Tournament",url:"https://www.sandypointco.com/bi-inshore-tourney"},
   {date:"2027-08-08",end:"2027-08-13",title:"Hamptons Shootout: offshore tournament",org:"Hamptons Shootout",town:"Hampton Bays",st:"NY",time:"Captains meeting Aug 7, 4 to 8 PM",type:"Tournament",cost:"$2,750, $2,450 early",url:"https://hamptonsshootout.com/"},
@@ -609,7 +615,7 @@ const LISTEN = [ // set url when each feed is live
     function reg(e){return e.reg||REGION_BY_TOWN[e.town]||({NY:"LI",CT:"CT",NJ:"NJ",RI:"RI",MA:"MA",VT:"NNE",NH:"NNE",ME:"NNE"}[e.st]||"Online")}
     var RN={WCT:"Western CT",ECT:"Eastern CT",NYC:"NYC & Westchester",WLI:"Western LI",ELI:"Eastern LI",LI:"Long Island",CT:"Connecticut",NJ:"New Jersey",RI:"Rhode Island",MA:"Massachusetts",NNE:"VT, NH & Maine",REG:"Regional",Online:"Online"};
     var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-    var up=EVENTS.filter(function(e){return !e.ongoing&&d(e.date)>=today}).sort(function(a,b){return d(a.date)-d(b.date)}).slice(0,4);
+    var up=EVENTS.filter(function(e){return !e.ongoing&&!e.tbd&&d(e.date)>=today}).sort(function(a,b){return d(a.date)-d(b.date)}).slice(0,4);
     $('upList').innerHTML=up.map(function(e){var a=d(e.date);return '<a class="up" '+(e.slug?'href="/events/'+esc(e.slug)+'/"':'href="'+esc(e.url)+'" target="_blank" rel="noopener"')+' data-org="'+esc(e.org)+'" data-title="'+esc(e.title)+'"><span class="when">'+W[a.getDay()]+' '+M[a.getMonth()]+' '+a.getDate()+(e.time?' · '+esc(e.time):'')+'</span><b>'+esc(e.title)+'</b><span class="o">'+esc(e.org)+' · '+esc(RN[reg(e)])+'</span></a>'}).join('');
   })();
   // Old links to the calendar: #events and #events/ECT/show
