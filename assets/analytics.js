@@ -2,7 +2,7 @@
 // Nothing is loaded or sent until ID holds the site's measurement ID ("G-..."), or for anyone who opted out on /privacy/.
 // Never send anything a visitor typed. If what is collected changes, change the privacy page in tools/build.js too.
 (function(){
-  var ID='';
+  var ID='G-R1R7QRLF3K';
   var KEY='hw-no-count',off=false;
   try{off=localStorage.getItem(KEY)==='1'}catch(e){}
 
